@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101e27">
+<meta name="description" content="Phòng thực hành Ascon-AEAD128 cho ET3310. Quan sát mã hóa, giải mã và kiểm tra thẻ theo NIST SP 800-232.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<title>Ascon Lab · ET3310</title>
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="shell top"><div class="brand"><span class="mark" aria-hidden="true">⊕</span> Ascon<span>Lab</span></div><span class="course">ET3310 / MẬT MÃ HỌC</span></header>
+<main class="shell">
+<section class="hero"><div><div class="eyebrow">PHÒNG THỰC HÀNH MẬT MÃ</div><h1>Ascon-AEAD128</h1><p>Theo dõi từng phép XOR, hoán vị và kiểm tra thẻ<br class="desktop"> trên một gói tin cảm biến.</p></div><div class="hero-art" aria-hidden="true"><div class="art-row"><span>S₀</span><span>S₁</span><span>S₂</span><span>S₃</span><span>S₄</span></div><div class="art-label">TRẠNG THÁI 320 BIT</div></div></section>
+<nav class="nav" aria-label="Các màn hình">
+<button data-page="setup"><b>01</b> Tạo gói tin</button><button data-page="encrypt"><b>02</b> Mã hóa</button><button data-page="receive"><b>03</b> Bên nhận</button><button data-page="quiz"><b>04</b> Thực hành</button>
+</nav>
+<section id="setup" class="screen">
+<div class="heading"><div><div class="eyebrow">ĐẦU VÀO</div><h2>Tạo gói tin</h2></div><label class="picker">Kịch bản <select id="preset"><option value="16">IoT · bản rõ 16 byte</option><option value="17">IoT · bản rõ 17 byte</option><option value="empty">A và P rỗng</option></select></label></div>
+<form id="setup-form" class="grid">
+<div class="panel"><h3>Khóa và nonce</h3>
+<label>Khóa K <small>16 byte hex</small><input id="key" spellcheck="false" autocomplete="off"></label>
+<label>Nonce N <small>16 byte hex</small><input id="nonce" spellcheck="false" autocomplete="off"></label>
+<button type="button" id="random">Sinh nonce mới</button>
+</div>
+<div class="panel"><h3>Tiêu đề và số đo</h3>
+<label>Dữ liệu liên kết A <select id="a-mode" aria-label="Định dạng A"><option>UTF-8</option><option>Hex</option></select><textarea id="aad" rows="2" spellcheck="false"></textarea><small id="a-count"></small></label>
+<label>Bản rõ P <select id="p-mode" aria-label="Định dạng P"><option>UTF-8</option><option>Hex</option></select><textarea id="plain" rows="2" spellcheck="false"></textarea><small id="p-count"></small></label>
+</div>
+<div class="full action"><button class="primary" type="submit">Chạy mô phỏng mã hóa</button><span id="setup-msg" role="status">Chỉ dùng dữ liệu mẫu trong phòng thực hành.</span></div>
+</form>
+</section>
+<section id="encrypt" class="screen" hidden><div class="heading"><div><div class="eyebrow">BÊN GỬI</div><h2>Theo dõi mã hóa</h2></div><button id="send" class="primary">Chuyển sang bên nhận</button></div><div id="enc-trace"></div></section>
+<section id="receive" class="screen" hidden><div class="heading"><div><div class="eyebrow">BÊN NHẬN</div><h2>Giải mã và xác thực</h2></div><button id="verify" class="primary">Chạy xác thực</button></div>
+<div class="panel tamper"><label>Trường trong gói tin<select id="field"><option value="aad">A · Tiêu đề</option><option value="ciphertext">C · Bản mã</option><option value="nonce">N · Nonce</option><option value="tag">T · Thẻ</option></select></label><label>Vị trí byte (từ 0)<input id="offset" type="number" min="0" step="1" value="0"></label><button id="flip">Lật bit thấp</button><button id="restore">Khôi phục gói gốc</button><p id="tamper-msg" role="status"></p><div id="packet" class="packet"></div></div>
+<div id="receipt" role="status"></div><div id="dec-trace"></div></section>
+<section id="quiz" class="screen" hidden><div class="heading"><div><div class="eyebrow">TỰ KIỂM TRA</div><h2>Bài thực hành</h2></div></div><form id="quiz-form" class="panel quiz"></form></section>
+</main>
+<footer class="shell foot"><span>ET3310 · Ascon-AEAD128 Lab</span><a href="https://doi.org/10.6028/NIST.SP.800-232" target="_blank" rel="noopener">NIST SP 800-232</a></footer>
+</body></html>

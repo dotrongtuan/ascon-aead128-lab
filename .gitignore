@@ -1,0 +1,4 @@
+node_modules/
+.netlify/
+.openai/local/
+.DS_Store
